@@ -1,0 +1,108 @@
+# Saudi ECC-2, PDPL and SAMA CSF mapped against ISO/IEC 27001 and the GDPR
+
+Dataset, codebook and scripts for:
+
+> Lee, S.; Ramachandran, S. *Bridging the Regulatory Gap: A Compliance Framework for Aligning ISO 27001/GDPR with Saudi Arabia's ECC-2, PDPL, and SAMA CSF.* Submitted to *Journal of Cybersecurity and Privacy* (MDPI), 2026.
+
+The dataset maps 93 provision-level units of three Saudi instruments against an international baseline:
+
+| Instrument | Units | Baseline |
+|---|---|---|
+| NCA Essential Cybersecurity Controls (ECC-2:2024) | 28 subdomains | ISO/IEC 27001:2022 |
+| Personal Data Protection Law (PDPL), with its Implementing Regulation and Transfer Regulation v2.0 | 33 article groups | GDPR |
+| SAMA Cyber Security Framework (CSF) v1.0 | 32 subdomains | ISO/IEC 27001:2022 |
+
+Texts were last checked on 2 December 2026.
+
+## Repository layout
+
+```
+data/
+  units.csv                     93 units with counterpart, gap type and basis of the rating
+  units_with_applicability.csv  units.csv plus applicability, cluster, driver and linkage tags
+  driver_summary.csv            stricter obligations by driver (manuscript Table 4)
+  profile_counts.csv            applicable units and distinct actions by profile (manuscript Table 11)
+  provenance/
+    units_pre_remap_20261202.csv  ratings before the 2 December 2026 re-check
+    remapping_log_20261202.csv    every change made in that re-check, with the reason
+scripts/
+  applicability.py    addressee, condition, cluster and regulator-facing tags; profile counts
+  drivers_linkage.py  stricter-obligation drivers, linkage tags, sensitivity counts
+  compute_kappa.py    agreement between the first author and the second coder
+  extract_units.py    extraction of the units from the first manuscript draft (provenance)
+  srcx.py             extraction of primary-text passages (needs the texts, not distributed)
+```
+
+## Codebook
+
+### Gap type (`severity`)
+
+Each unit is classified by a two-stage procedure (manuscript Section 3.3).
+
+| Value | Meaning |
+|---|---|
+| New obligation | The baseline has no functionally equivalent obligation (for example a nationality requirement, a mandated national standard, a duty owed to a Saudi regulator, criminal liability, or a sovereignty condition). |
+| Stricter obligation | The baseline has the same kind of obligation, but the Saudi text differs in scope, threshold, obligated actor, timing or a prescribed parameter. |
+| Evidence difference | The obligation is materially equivalent; only the evidence or reporting mechanism differs. |
+| Equivalent | Equivalent in substance and mechanism, or narrower than the baseline. |
+
+Where a unit has components of different types, it takes the most demanding one (New > Stricter > Evidence difference > Equivalent).
+
+### Columns of `units_with_applicability.csv`
+
+| Column | Content |
+|---|---|
+| `unit_id` | Stable identifier (U001 to U093). |
+| `instrument` | ECC-2, PDPL or SAMA CSF. |
+| `unit` | Unit label as cited in the instrument. |
+| `code` | Short code used by the scripts (e.g. `2-12`, `Art29(2)(a)`, `3.3.14`). |
+| `counterpart` | Paired ISO/IEC 27001:2022 clause or Annex A control, or GDPR article. ISO references give identifiers only. |
+| `severity` | Gap type (see above). |
+| `delta` | Basis of the rating: what the Saudi text requires beyond the counterpart. |
+| `source_table` | Table of the first draft from which the unit was extracted. |
+| `addressee` | Whom the text binds: entity in ECC-2 scope; SAMA Member Organization; Controller, or Controller and Processor. |
+| `condition` | Trigger beyond the addressee: transfer outside the Kingdom, credit data, health data, use of cloud or hosting, or the CSF non-bank exclusions. |
+| `cluster` | ECC-2 and CSF units that pursue the same control objective share a cluster name (20 clusters, 41 units). Other units carry their own code. |
+| `regulator_facing` | `yes` for the ten units that create a duty owed to a specific authority (reporting, approval, registration, no-objection). These are never merged. |
+| `stricter_driver` | For stricter obligations only: `prescribed parameter` (the Saudi text fixes a value, mechanism, frequency or content that the baseline leaves to risk-based choice) or `scope or actor` (it changes who is bound, the legal basis, the external standard, or whom the duty reaches). Where both apply, `scope or actor`. |
+| `driver_note` | Explanation for the two units that contain both kinds of element. |
+| `linkage` | Cross-instrument links carried by the unit: contractual flow-down, incorporation by reference, delegation, coexisting authorities, cumulative reporting. |
+
+### Counting rule for profiles
+
+For an organization profile, a unit is *direct* when the profile matches its addressee and condition, *flow-down* when it reaches the profile only through a customer's contract (ECC-2 4-1, 4-2; CSF 3.4.1, 3.4.3), and *undetermined* when the texts do not settle whether the profile is an addressee. Distinct actions are the distinct clusters among applicable new or stricter units; regulator-facing and unclustered units count as one action each. Profile definitions are in `scripts/applicability.py`.
+
+## Reproducing the derived files
+
+Python 3.10 or later.
+
+```
+pip install openpyxl scikit-learn
+python scripts/applicability.py data/units.csv data/
+python scripts/drivers_linkage.py
+```
+
+The two commands regenerate `units_with_applicability.csv`, `profile_counts.csv` and `driver_summary.csv` from `units.csv`.
+
+## What is not included
+
+- The regulatory texts. They are publicly available from the issuing authorities and are cited in the manuscript; they are not redistributed here.
+- ISO/IEC 27001:2022. Only clause and control identifiers are used.
+- The second coder's ratings, the answer key and the adjudication record. They will be added when independent coding is complete.
+
+## Status and limitations
+
+The ratings and all tags are the first author's readings of the published texts after review of an AI-assisted first draft (manuscript Section 3.5). Reproducibility of the gap types is being tested on a random sample of 30 units by an independent coder. The tags are not legal advice and do not determine any organization's legal status.
+
+## Licence
+
+Data (`data/`): Creative Commons Attribution 4.0 International (CC BY 4.0), see `data/LICENSE.md`.
+Code (`scripts/`): MIT, see `LICENSE`.
+
+## Citation
+
+See `CITATION.cff`. A Zenodo DOI will be added on release.
+
+## Contact
+
+Dr. Seokhee Lee, Department of Cybersecurity and Digital Forensics, Naif Arab University for Security Sciences (NAUSS), Riyadh, Saudi Arabia. slee@nauss.edu.sa
