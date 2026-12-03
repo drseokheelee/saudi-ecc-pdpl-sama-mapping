@@ -2,7 +2,7 @@
 
 Dataset, codebook and scripts for:
 
-> Lee, S.; Ramachandran, S. *Bridging the Regulatory Gap: A Compliance Framework for Aligning ISO 27001/GDPR with Saudi Arabia's ECC-2, PDPL, and SAMA CSF.* Submitted to *Journal of Cybersecurity and Privacy* (MDPI), 2026.
+> Lee, S.; Ramachandran, S. *Beyond the Gap List: Provision-Level Mapping of Saudi Arabia's ECC-2, PDPL, and SAMA CSF against ISO/IEC 27001 and the GDPR.* Submitted to *Journal of Cybersecurity and Privacy* (MDPI), 2026.
 
 The dataset maps 93 provision-level units of three Saudi instruments against an international baseline:
 
