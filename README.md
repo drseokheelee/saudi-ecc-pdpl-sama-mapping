@@ -101,7 +101,7 @@ Code (`scripts/`): MIT, see `LICENSE`.
 
 ## Citation
 
-See `CITATION.cff`. A Zenodo DOI will be added on release.
+See `CITATION.cff`. Archived on Zenodo: https://doi.org/10.5281/zenodo.24773056 (the DOI resolves once the archive is published).
 
 ## Contact
 
