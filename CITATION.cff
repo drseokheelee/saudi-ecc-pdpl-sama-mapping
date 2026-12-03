@@ -10,6 +10,7 @@ repository-code: "https://github.com/drseokheelee/saudi-ecc-pdpl-sama-mapping"
 authors:
   - family-names: Lee
     given-names: Seokhee
+    orcid: "https://orcid.org/0009-0007-6142-7891"
     affiliation: "Department of Cybersecurity and Digital Forensics, Naif Arab University for Security Sciences (NAUSS), Riyadh, Saudi Arabia"
     email: slee@nauss.edu.sa
   - family-names: Ramachandran
