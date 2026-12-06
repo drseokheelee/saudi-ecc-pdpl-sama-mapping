@@ -3,7 +3,7 @@ message: "If you use this dataset, please cite it as below."
 title: "Mapping of Saudi Arabia's ECC-2, PDPL and SAMA CSF Units against ISO/IEC 27001 and the GDPR: Dataset, Codebook and Scripts"
 type: dataset
 version: "1.0.0"
-date-released: "2026-12-03"
+date-released: "2026-12-06"
 license: CC-BY-4.0
 doi: 10.5281/zenodo.24773056
 repository-code: "https://github.com/drseokheelee/saudi-ecc-pdpl-sama-mapping"

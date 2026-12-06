@@ -25,10 +25,19 @@ data/
   provenance/
     units_pre_remap_20261202.csv  ratings before the 2 December 2026 re-check
     remapping_log_20261202.csv    every change made in that re-check, with the reason
+  verification/
+    pilot_ratings_first_author.csv   pilot independent ratings of the 30-unit sample (codes below)
+    pilot_ratings_second_author.csv  pilot independent ratings of the 30-unit sample
+    review_first_author.csv          first author's verification of the 30 proposed ratings
+    review_second_author.csv         second author's verification of the 30 proposed ratings
+    adjudication.csv                 units on which a reviewer disagreed, and the decision (majority rule)
+    codebook_check_93.csv            check of all 93 ratings against the written codebook
+docs/
+  codebook.md                   decision rules R1-R7 used for every rating
 scripts/
   applicability.py    addressee, condition, cluster and regulator-facing tags; profile counts
   drivers_linkage.py  stricter-obligation drivers, linkage tags, sensitivity counts
-  compute_kappa.py    agreement between the first author and the second coder
+  compute_kappa.py    agreement statistics for the pilot ratings
   extract_units.py    extraction of the units from the first manuscript draft (provenance)
   srcx.py             extraction of primary-text passages (needs the texts, not distributed)
 ```
@@ -37,7 +46,7 @@ scripts/
 
 ### Gap type (`severity`)
 
-Each unit is classified by a two-stage procedure (manuscript Section 3.3).
+Each unit is classified by the decision rules in `docs/codebook.md` (manuscript Sections 3.3 and 3.4).
 
 | Value | Meaning |
 |---|---|
@@ -65,7 +74,7 @@ Where a unit has components of different types, it takes the most demanding one 
 | `cluster` | ECC-2 and CSF units that pursue the same control objective share a cluster name (20 clusters, 41 units). Other units carry their own code. |
 | `regulator_facing` | `yes` for the ten units that create a duty owed to a specific authority (reporting, approval, registration, no-objection). These are never merged. |
 | `stricter_driver` | For stricter obligations only: `prescribed parameter` (the Saudi text fixes a value, mechanism, frequency or content that the baseline leaves to risk-based choice) or `scope or actor` (it changes who is bound, the legal basis, the external standard, or whom the duty reaches). Where both apply, `scope or actor`. |
-| `driver_note` | Explanation for the two units that contain both kinds of element. |
+| `driver_note` | Explanation for the one unit (CSF 3.1.3) that contains both kinds of element. |
 | `linkage` | Cross-instrument links carried by the unit: contractual flow-down, incorporation by reference, delegation, coexisting authorities, cumulative reporting. |
 
 ### Counting rule for profiles
@@ -88,11 +97,14 @@ The two commands regenerate `units_with_applicability.csv`, `profile_counts.csv`
 
 - The regulatory texts. They are publicly available from the issuing authorities and are cited in the manuscript; they are not redistributed here.
 - ISO/IEC 27001:2022. Only clause and control identifiers are used.
-- The second coder's ratings, the answer key and the adjudication record. They will be added when independent coding is complete.
+
+## Verification
+
+The pilot ratings in `data/verification/` use the codes A (evidence difference or equivalent), B (stricter obligation; driver P = prescribed parameter, S = scope or actor) and C (new obligation). The pilot showed that the classification turns on interpretation of the legal texts, and the written codebook (`docs/codebook.md`) was developed from it. The codebook was then applied to all 93 units with the assistance of a generative AI tool. Both authors independently verified the resulting ratings of the same 30-unit sample (ten per instrument); a rating was changed only where both disagreed with it (2 units), and a check of all 93 ratings against the codebook changed six further ratings. The remaining 63 units were not reviewed by both authors.
 
 ## Status and limitations
 
-The ratings and all tags are the first author's readings of the published texts after review of an AI-assisted first draft (manuscript Section 3.5). Reproducibility of the gap types is being tested on a random sample of 30 units by an independent coder. The tags are not legal advice and do not determine any organization's legal status.
+The ratings are reasoned readings of the published texts under the stated rules; a reader who disagrees can re-rate a unit and rerun the scripts. The linkage, addressee and condition tags are the first author's readings. The tags are not legal advice and do not determine any organization's legal status.
 
 ## Licence
 
