@@ -1,6 +1,6 @@
 profile,direct,flow,undetermined,new,stricter,actions,merged
 "Security equipment or solution supplier to a SAMA-regulated bank (processor, no transfer)",7,2,0,3,3,5,1
 "Foreign cloud provider hosting bank and government workloads (processor, data abroad)",12,4,26,5,6,10,1
-"Payment service provider (controller, credit data, no transfer)",27,0,60,6,8,14,0
-"Foreign AI service processing personal data of Saudi residents (controller, data abroad)",31,2,0,7,11,17,1
-"Bank that also owns or operates CNI (controller, credit data, data abroad, cloud user)",92,0,0,18,35,44,9
+"Payment service provider (controller, credit data, no transfer)",27,0,60,6,10,16,0
+"Foreign AI service processing personal data of Saudi residents (controller, data abroad)",31,2,0,7,13,19,1
+"Bank that also owns or operates CNI (controller, credit data, data abroad, cloud user)",92,0,0,18,40,49,9

@@ -1,17 +1,16 @@
 """Add stricter-obligation driver and cross-instrument linkage tags; compute summary and sensitivity counts."""
 import csv, pathlib
 from collections import Counter, defaultdict
-out = pathlib.Path(__file__).resolve().parents[1] / "data"
+out = pathlib.Path(__file__).resolve().parents[1] / "out"
 units = list(csv.DictReader(open(out / "units_with_applicability.csv", encoding="utf-8")))
 NEW, STR = "New obligation", "Stricter obligation"
 # driver of each stricter obligation (first author's reading of the delta)
 PARAM = {"1-3","1-5","1-6","2-2","2-4","2-5","2-6","2-10","2-11","2-12","2-15","4-2","Art31",
-         "3.2.1","3.2.4","3.3.5","3.3.7","3.3.8","3.3.10","3.3.14","3.4.1"}
-SCOPE = {"1-1","3.1.3","1-8","Art5–7","Art10","Art27","Art23","IR-auto","Art29(1)","Art29(2)(b)","Art19","Art36","Art25–26",
-         "3.1.2","3.1.6"}
+         "3.2.1","3.2.4","3.3.5","3.3.7","3.3.8","3.3.10","3.3.14","3.4.1","Art21","2-3"}
+SCOPE = {"Art11","3.1.3","1-8","Art5–7","Art10","Art27","IR-auto","Art29(1)","Art29(2)(b)","Art19","Art36","Art25–26",
+         "3.1.2","3.1.6","3.1.4","3.1.5","3.3.16"}
 # rule: where a unit has both kinds of element, scope or actor takes precedence (S > P)
-MIXED = {"1-1": "also prescribes content (action plan, review triggers); approval by the Authorized Official makes it S",
-         "3.1.3": "also prescribes content and a standards layer; board endorsement makes it S"}
+MIXED = {"3.1.3": "also prescribes content and a standards layer; board endorsement makes it S"}
 LINK = defaultdict(list)
 for c in ["4-1","4-2","3.4.1","3.4.2","3.4.3","Art8"]: LINK[c].append("flow-down")
 for c in ["Art19","Art23","Art24"]: LINK[c].append("incorporation by reference")
