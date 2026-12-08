@@ -98,9 +98,19 @@ The two commands regenerate `units_with_applicability.csv`, `profile_counts.csv`
 - The regulatory texts. They are publicly available from the issuing authorities and are cited in the manuscript; they are not redistributed here.
 - ISO/IEC 27001:2022. Only clause and control identifiers are used.
 
-## Verification
+## Verification and rating history
 
-The pilot ratings in `data/verification/` use the codes A (evidence difference or equivalent), B (stricter obligation; driver P = prescribed parameter, S = scope or actor) and C (new obligation). The pilot showed that the classification turns on interpretation of the legal texts, and the written codebook (`docs/codebook.md`) was developed from it. The codebook was then applied to all 93 units with the assistance of a generative AI tool. Both authors independently verified the resulting ratings of the same 30-unit sample (ten per instrument); a rating was changed only where both disagreed with it (2 units), and a check of all 93 ratings against the codebook changed six further ratings. The remaining 63 units were not reviewed by both authors.
+This section records how the ratings were produced and checked. The manuscript reports the method and the verification result; the steps below are kept here for reproducibility.
+
+1. **Primary-text tracing.** Every unit was traced to the primary texts, not to secondary guidance; secondary guidance was materially wrong in at least one case (the ECC-2 hosting provision). The three PDPL texts (the Law, the Implementing Regulation and Transfer Regulation v2.0) were checked article by article against the units.
+2. **ISO/IEC 27001 references.** All 188 clause and control references in the dataset were checked against the published standard (Edition 3, 2022) and against the NIST informative reference mapping ISO/IEC 27001:2022 to the Cybersecurity Framework 2.0 (https://csrc.nist.gov/projects/olir/informative-reference-catalog).
+3. **Re-check (2 December 2026).** A re-check of every unit against the primary texts, made before any independent rating had been seen, changed twelve ratings (ECC-2 1-9, 2-3, 2-12, 3-1, 4-1 and 4-2; PDPL Arts. 12-13, 15-16, 25-26, 28 and 38(2); CSF 3.2.3) and corrected the counterpart or comparison text of 19 further units. See `data/provenance/`.
+4. **Pilot.** The two authors independently rated the 30-unit sample (ten per instrument, drawn at random) without the codebook. The pilot ratings in `data/verification/` use the codes A (evidence difference or equivalent), B (stricter obligation; driver P = prescribed parameter, S = scope or actor) and C (new obligation). The pilot showed that the classification turns on interpretation of the legal texts, and the written codebook (`docs/codebook.md`) was developed from it.
+5. **Codebook check.** All 93 ratings were checked against the codebook, which changed six ratings (ECC-2 2-3; PDPL Arts. 21 and 23; CSF 3.1.4, 3.1.5 and 3.3.16). The first author confirmed each change made in steps 3 and 5. See `data/verification/codebook_check_93.csv`.
+6. **Sample review.** Both authors independently reviewed the proposed ratings of the 30 sampled units. A rating was changed only where both disagreed with it (2 units: PDPL Art. 11 and ECC-2 1-1). The remaining 63 units were not reviewed by both authors.
+7. **Cluster review.** The second author reviewed the 20 cluster pairs and judged that 14 of the 19 pairs he answered share a control objective; merging only those pairs gives the bank profile 52 distinct actions instead of 49.
+
+Why an AI tool was used: applying one set of rules to all 93 units of five primary texts, and tracing the links among them, grows with the number of text pairs to examine (ten for five texts, against three for three texts). The tool made this feasible for two researchers; the reliability of the result rests on the human verification above.
 
 ## Status and limitations
 
