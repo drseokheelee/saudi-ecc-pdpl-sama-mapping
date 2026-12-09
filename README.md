@@ -21,7 +21,7 @@ data/
   units.csv                     93 units with counterpart, gap type and basis of the rating
   units_with_applicability.csv  units.csv plus applicability, cluster, driver and linkage tags
   driver_summary.csv            stricter obligations by driver (manuscript Table 4)
-  profile_counts.csv            applicable units and distinct actions by profile (manuscript Table 11)
+  profile_counts.csv            applicable units and distinct actions by profile (manuscript Table 9)
   provenance/
     units_pre_remap_20261202.csv  ratings before the 2 December 2026 re-check
     remapping_log_20261202.csv    every change made in that re-check, with the reason
@@ -79,7 +79,7 @@ Where a unit has components of different types, it takes the most demanding one 
 
 ### Counting rule for profiles
 
-For an organization profile, a unit is *direct* when the profile matches its addressee and condition, *flow-down* when it reaches the profile only through a customer's contract (ECC-2 4-1, 4-2; CSF 3.4.1, 3.4.3), and *undetermined* when the texts do not settle whether the profile is an addressee. Distinct actions are the distinct clusters among applicable new or stricter units; regulator-facing and unclustered units count as one action each. Profile definitions are in `scripts/applicability.py`.
+For an organization profile, a unit is *direct* when the profile matches its addressee and condition, *flow-down* when it reaches the profile only through the contract of a customer bound by that text (ECC-2 4-1, 4-2; CSF 3.4.1, 3.4.3), and *undetermined* when the texts do not settle whether the profile is an addressee. Distinct actions are the distinct clusters among applicable new or stricter units; regulator-facing and unclustered units count as one action each. Profile definitions are in `scripts/applicability.py`.
 
 ## Reproducing the derived files
 
@@ -87,11 +87,12 @@ Python 3.10 or later.
 
 ```
 pip install openpyxl scikit-learn
-python scripts/applicability.py data/units.csv data/
+mkdir out
+python scripts/applicability.py data/units.csv out/
 python scripts/drivers_linkage.py
 ```
 
-The two commands regenerate `units_with_applicability.csv`, `profile_counts.csv` and `driver_summary.csv` from `units.csv`.
+The two commands regenerate `units_with_applicability.csv`, `profile_counts.csv` and `driver_summary.csv` from `units.csv` in `out/`; the results are identical to the files in `data/`.
 
 ## What is not included
 

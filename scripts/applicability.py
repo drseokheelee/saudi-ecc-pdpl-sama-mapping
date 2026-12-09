@@ -2,7 +2,7 @@
 Adds role/cluster tags to each unit and computes, for illustrative profiles, how many units apply
 directly, by contractual flow-down, or remain undetermined from the texts, and how many distinct
 implementation actions remain once units that share a control objective are implemented once.
-Usage: python scripts/applicability.py data/units.csv data/
+Usage: python scripts/applicability.py data/units.csv out/
 """
 import csv, re, sys
 from collections import Counter, OrderedDict
@@ -62,14 +62,14 @@ ids = lambda inst, codes=None: {u["unit_id"] for u in units if u["instrument"] =
 
 PROFILES = OrderedDict([
  ("Security equipment or solution supplier to a SAMA-regulated bank (processor, no transfer)",
-  dict(direct=pdpl("processor"), flow=ids("ECC-2", {"4-1"}) | ids("SAMA CSF", {"3.4.1"}), undet=set())),
+  dict(direct=pdpl("processor"), flow=ids("SAMA CSF", {"3.4.1"}), undet=ids("ECC-2", {"4-1"}))),
  ("Foreign cloud provider hosting bank and government workloads (processor, data abroad)",
   dict(direct=pdpl("processor", transfer=True), flow=ids("ECC-2", {"4-1", "4-2"}) | ids("SAMA CSF", {"3.4.1", "3.4.3"}),
        undet=ids("ECC-2") - ids("ECC-2", {"4-1", "4-2"}))),
  ("Payment service provider (controller, credit data, no transfer)",
   dict(direct=pdpl("controller", credit=True), flow=set(), undet=ids("ECC-2") | ids("SAMA CSF"))),
  ("Foreign AI service processing personal data of Saudi residents (controller, data abroad)",
-  dict(direct=pdpl("controller", transfer=True), flow=ids("ECC-2", {"4-1"}) | ids("SAMA CSF", {"3.4.1"}), undet=set())),
+  dict(direct=pdpl("controller", transfer=True), flow=ids("SAMA CSF", {"3.4.1"}), undet=ids("ECC-2", {"4-1"}))),
  ("Bank that also owns or operates CNI (controller, credit data, data abroad, cloud user)",
   dict(direct=ids("ECC-2") | ids("SAMA CSF") | pdpl("controller", transfer=True, credit=True), flow=set(), undet=set())),
 ])
